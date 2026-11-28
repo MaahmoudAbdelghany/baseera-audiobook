@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>التوثيق الأكاديمي لمشروع التخرج — بصيرة تتحدى الظلام</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #faf7f0;
+      --surface: #ffffff;
+      --ink: #1a1917;
+      --muted: #555047;
+      --accent: #9a5b0c;
+      --border: #dfd7c6;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "IBM Plex Sans Arabic", Tahoma, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.85;
+    }
+    .top-bar {
+      background: #121417;
+      color: #f5f2eb;
+      padding: 0.8rem 1.25rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+    .top-bar a, .top-bar button {
+      background: #e5a93c;
+      color: #121417;
+      border: 0;
+      border-radius: 8px;
+      padding: 0.45rem 0.95rem;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.9rem;
+      text-decoration: none;
+      cursor: pointer;
+    }
+    .top-bar .back-link {
+      background: #232830;
+      color: #f5f2eb;
+      border: 1px solid #464e5c;
+    }
+    .doc-shell {
+      max-width: 900px;
+      margin: 2rem auto;
+      padding: 0 1.25rem 3rem;
+    }
+    .doc-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 2.25rem;
+      margin-bottom: 1.75rem;
+    }
+    .doc-title {
+      font-family: "Amiri", Georgia, serif;
+      font-size: 2.15rem;
+      margin: 0 0 0.35rem;
+    }
+    .doc-subtitle {
+      color: var(--accent);
+      font-size: 1.15rem;
+      font-weight: 600;
+      margin: 0 0 1.25rem;
+    }
+    .meta-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 0.75rem;
+      background: #f6f1e6;
+      padding: 1rem 1.2rem;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      font-size: 0.93rem;
+    }
+    h2 {
+      font-family: "Amiri", Georgia, serif;
+      font-size: 1.65rem;
+      color: var(--accent);
+      border-bottom: 2px solid var(--border);
+      padding-bottom: 0.35rem;
+      margin-top: 0;
+    }
+    h3 {
+      font-size: 1.12rem;
+      margin: 1.25rem 0 0.45rem;
+    }
+    ul, ol {
+      padding-right: 1.35rem;
+    }
+    li {
+      margin-bottom: 0.45rem;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 1rem;
+      font-size: 0.93rem;
+    }
+    th, td {
+      border: 1px solid var(--border);
+      padding: 0.65rem 0.75rem;
+      text-align: right;
+      vertical-align: top;
+    }
+    th {
+      background: #f4ede0;
+      font-weight: 700;
+    }
+    code {
+      background: #f2ece0;
+      padding: 0.1rem 0.35rem;
+      border-radius: 4px;
+      font-size: 0.88em;
+      direction: ltr;
+      display: inline-block;
+    }
+    @media print {
+      .top-bar { display: none; }
+      body { background: #ffffff; }
+      .doc-shell { margin: 0; max-width: 100%; padding: 0; }
+      .doc-card { border: 0; border-radius: 0; padding: 0.5rem 0; margin-bottom: 1.25rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="top-bar">
+    <a class="back-link" href="../index.html">العودة إلى منصة الكتاب الصوتي</a>
+    <button type="button" onclick="window.print()">طباعة التقرير / حفظ PDF</button>
+  </div>
+
+  <main class="doc-shell">
+    <header class="doc-card">
+      <h1 class="doc-title">التوثيق الأكاديمي لمشروع التخرج</h1>
+      <p class="doc-subtitle">الكتاب الصوتي التفاعلي «بصيرة تتحدى الظلام» للمكفوفين وضعاف البصر</p>
+      <div class="meta-grid">
+        <div><strong>التخصص:</strong> تكنولوجيا تعليم ذوي الاحتياجات الخاصة</div>
+        <div><strong>الفرقة:</strong> الفرقة الرابعة — مشروع التخرج</div>
+        <div><strong>الفئة المستهدفة:</strong> المراهقون والشباب (١٣–٢٥ سنة)</div>
+        <div><strong>المعيار المعتمد:</strong> نموذج <code>ADDIE</code> + <code>WCAG 2.1 AAA</code></div>
+      </div>
+    </header>
+
+    <section class="doc-card">
+      <h2>١. ملخص المشروع وأهميته التربوية</h2>
+      <p>
+        يعالج هذا المشروع فجوة واضحة في المحتوى العربي الصوتي الميسّر الموجّه للمراهقين والشباب من ذوي الإعاقة البصرية؛ إذ يقدم كتاباً صوتياً تفاعلياً صُمّم منذ البداية وفق مبادئ <strong>التصميم الشامل للتعلّم (UDL)</strong> ومعايير إمكانية الوصول العالمية (<code>WCAG 2.1 AAA</code>)، يجمع عشر قصص إنسانية ملهمة لشخصيات عربية وعالمية فقدت بصرها وحققت إنجازات خالدة، بالإضافة إلى مقدمة وخاتمة تحفيزية.
+      </p>
+      <h3>الأهداف العامة للمشروع</h3>
+      <ol>
+        <li><strong>البُعد الوجداني والتحفيزي:</strong> تعزيز الثقة بالنفس وتنمية الدافعية الذاتية والصورة الإيجابية للذات لدى الشباب المكفوفين وضعاف البصر عبر نماذج واقعية متنوعة المجالات.</li>
+        <li><strong>البُعد التقني وإمكانية الوصول:</strong> بناء بيئة استماع رقمية متاحة بالكامل عبر قارئات الشاشة، ولوحة المفاتيح، والمرشد الصوتي والأوامر الصوتية الاختيارية، وأنماط التباين العالي لضعاف البصر.</li>
+        <li><strong>البُعد العملي والمرونة:</strong> إتاحة الاستماع المباشر عبر المتصفح مع تحميل الفصول كملفات <code>MP3</code> منفصلة أو كحزمة <code>ZIP</code> للاستخدام دون اتصال بالإنترنت.</li>
+      </ol>
+    </section>
+
+    <section class="doc-card">
+      <h2>٢. تطبيق نموذج التصميم التعليمي (ADDIE)</h2>
+
+      <h3>أولاً: مرحلة التحليل (Analysis)</h3>
+      <ul>
+        <li><strong>خصائص الفئة المستهدفة:</strong> المراهقون والشباب المكفوفون وضعاف البصر (١٣–٢٥ سنة) في المرحلتين الثانوية والجامعية؛ وهي مرحلة بناء الطموح المهني والأكاديمي، ويتعامل أغلبهم يومياً مع قارئات الشاشة (<code>NVDA</code>، <code>VoiceOver</code>، <code>TalkBack</code>).</li>
+        <li><strong>المشكلة والاحتياج:</strong> ضعف إتاحة كثير من مشغّلات الصوت العربية للوحة المفاتيح وقارئات الشاشة، ووجود مؤثرات موسيقية صاخبة تقلل وضوح السرد عند تسريع الصوت، وندرة الكتب الصوتية الملهمة المصممة خصيصاً لهذه الشريحة.</li>
+      </ul>
+
+      <h3>ثانياً: مرحلة التصميم (Design)</h3>
+      <ul>
+        <li><strong>تصميم المحتوى:</strong> كتابة ١٢ فصلاً بالعربية الفصحى الميسّرة بأسلوب قصصي مشوّق يغطي مجالات الأدب، والابتكار، والفكر، والموسيقى، والتلاوة، والفلسفة، والرياضة، والطهي، والقانون والإتاحة الرقمية.</li>
+        <li><strong>الإخراج الصوتي:</strong> سرد صوتي نقي تماماً دون موسيقى خلفية مع نغمة افتتاح وختام لطيفة فقط، ما يحقق أعلى وضوح صوتي حتى عند سرعة <code>2.0x</code>.</li>
+        <li><strong>التفاعل المزدوج المتاح:</strong> توافق قياسي كامل مع قارئات الشاشة افتراضياً، مع خيار تفعيل «المرشد الصوتي والأوامر الصوتية بالعربية» دون أي تعارض مع برامج القراءة الخارجية.</li>
+      </ul>
+
+      <h3>ثالثاً: مرحلة التطوير والإنتاج (Development)</h3>
+      <ul>
+        <li>إنتاج ملفات <code>MP3</code> حقيقية عبر محرك النطق العصبي العربي (<code>Microsoft Neural TTS — ar-SA-HamedNeural</code>) ومعالجتها عبر <code>ffmpeg</code> لتوحيد مستوى الصوت (<code>-16 LUFS</code>) وتضمين وسوم <code>ID3</code> وصورة الغلاف.</li>
+        <li>تطوير المنصة بتقنيات الويب القياسية (<code>HTML5</code>، <code>CSS3</code>، <code>Vanilla JS</code>) مع دعم <code>Media Session API</code> للتحكم عبر سماعات الأذن، وحفظ التقدم والعلامات المرجعية ومؤقت النوم محلياً.</li>
+      </ul>
+
+      <h3>رابعاً: مرحلة التنفيذ (Implementation)</h3>
+      <ul>
+        <li>إمكانية تشغيل المنصة محلياً على أي حاسوب أو نشرها مجاناً على الويب، وتوزيع مجلد <code>audio/</code> على وسائط تخزين محمولة، مع إمكانية استبدال أي فصل بتسجيل بشري بوضع الملف بنفس الاسم مباشرة.</li>
+      </ul>
+
+      <h3>خامساً: مرحلة التقويم (Evaluation)</h3>
+      <ul>
+        <li><strong>التقويم التقني:</strong> فحص التنقل بلوحة المفاتيح، وإعلانات <code>ARIA Live</code>، وتباين الألوان، وجودة تشغيل وتحميل جميع المسارات الصوتية.</li>
+        <li><strong>التقويم الميداني المقترح:</strong> تجربة المنصة مع عينة من الطلاب المكفوفين بالجامعة أو مدارس النور وجمع آرائهم حول سهولة الوصول والأثر النفسي.</li>
+      </ul>
+    </section>
+
+    <section class="doc-card">
+      <h2>٣. مصفوفة مطابقة معايير إمكانية الوصول (WCAG 2.1)</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>المبدأ</th>
+            <th>المعيار</th>
+            <th>التطبيق العملي داخل المنصة</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>قابل للإدراك</td>
+            <td>التباين المحسّن (<code>1.4.6 AAA</code>)</td>
+            <td>ثلاثة مظاهر بصرية تشمل وضع التباين العالي (أسود وأصفر بتباين <code>21:1</code>) وأزرار تكبير الخط حتى <code>150%</code>.</td>
+          </tr>
+          <tr>
+            <td>قابل للإدراك</td>
+            <td>وضوح الصوت (<code>1.4.7 AAA</code>)</td>
+            <td>سرد صوتي نقي خالٍ من الموسيقى الخلفية طوال الكلام مع توحيد شدة الصوت.</td>
+          </tr>
+          <tr>
+            <td>قابل للتشغيل</td>
+            <td>لوحة المفاتيح الكاملة (<code>2.1.1</code>)</td>
+            <td>دعم شامل لـ <code>Tab</code> واختصارات مباشرة (<code>Space</code>, <code>J</code>, <code>L</code>, <code>N</code>, <code>P</code>, <code>B</code>, <code>V</code>, <code>M</code>, <code>T</code>, <code>H</code>) وروابط تخطي سريعة.</td>
+          </tr>
+          <tr>
+            <td>قابل للتشغيل</td>
+            <td>التركيز المرئي وتقليل الحركة (<code>2.4.7</code>, <code>2.3.3</code>)</td>
+            <td>إطار تركيز واضح بسُمك <code>3px</code> على كل عنصر، واحترام تفضيل النظام <code>prefers-reduced-motion</code>.</td>
+          </tr>
+          <tr>
+            <td>قابل للفهم ومتين</td>
+            <td>اللغة و<code>ARIA Live</code> (<code>3.1.1</code>, <code>4.1.3</code>)</td>
+            <td>إعلان فوري لحالة التشغيل والوقت والعلامات عبر <code>aria-live</code> و<code>aria-valuetext</code> مع ضبط <code>lang="ar" dir="rtl"</code>.</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+  </main>
+</body>
+</html>

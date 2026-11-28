@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>بصيرة تتحدى الظلام — كتاب صوتي تفاعلي للمكفوفين وضعاف البصر</title>
+  <meta name="description" content="كتاب صوتي تفاعلي ميسّر للمكفوفين وضعاف البصر يجمع عشر قصص ملهمة لأشخاص فقدوا بصرهم وحققوا إنجازات خالدة في الأدب والعلم والابتكار والفن والرياضة والقانون.">
+  <meta name="theme-color" content="#121417">
+  <link rel="manifest" href="manifest.json">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <!-- روابط التخطي السريع لمستخدمي قارئات الشاشة ولوحة المفاتيح -->
+  <div class="skip-links">
+    <a class="skip-link" href="#player-section">الانتقال مباشرة إلى مشغّل الكتاب الصوتي</a>
+    <a class="skip-link" href="#chapters-nav">الانتقال إلى قائمة الفصول</a>
+  </div>
+
+  <!-- مناطق الإعلان الحي لقارئات الشاشة (NVDA / VoiceOver / TalkBack) -->
+  <div id="a11y-live-polite" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+  <div id="a11y-live-assertive" class="sr-only" aria-live="assertive" aria-atomic="true"></div>
+
+  <!-- الشريط العلوي وأدوات إمكانية الوصول -->
+  <header class="site-header" role="banner">
+    <div class="header-inner">
+      <div class="brand">
+        <img
+          src="assets/cover.jpg"
+          alt="غلاف كتاب بصيرة تتحدى الظلام: نقاط برايل ذهبية تتحول إلى موجات صوتية مضيئة"
+          class="brand-cover"
+          width="46"
+          height="46"
+        >
+        <div class="brand-text">
+          <h1 class="brand-title">بصيرة تتحدى الظلام</h1>
+          <p class="brand-subtitle">كتاب صوتي ميسّر للقصص الملهمة لذوي الإعاقة البصرية</p>
+        </div>
+      </div>
+
+      <div class="accessibility-toolbar" role="toolbar" aria-label="أدوات إمكانية الوصول والتخصيص">
+        <button
+          type="button"
+          id="btn-voice-guide"
+          class="tool-btn"
+          aria-pressed="false"
+          title="تفعيل أو إيقاف المرشد الصوتي المدمج (اختصار V)"
+        >
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+          <span>المرشد الصوتي</span>
+        </button>
+
+        <button
+          type="button"
+          id="btn-voice-cmd"
+          class="tool-btn"
+          aria-pressed="false"
+          title="التحكم بالأوامر الصوتية بالعربية (اختصار M)"
+        >
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg>
+          <span>أوامر صوتية</span>
+        </button>
+
+        <button
+          type="button"
+          id="btn-earcons"
+          class="tool-btn"
+          aria-pressed="true"
+          title="تفعيل أو كتم النغمات الإرشادية اللطيفة"
+        >
+          <span>نغمات إرشادية</span>
+        </button>
+
+        <button
+          type="button"
+          id="btn-theme"
+          class="tool-btn"
+          title="التبديل بين الوضع الداكن والتباين العالي والوضع النهاري (اختصار T)"
+        >
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 3v18"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor" opacity="0.25"/></svg>
+          <span class="btn-label">المظهر: داكن</span>
+        </button>
+
+        <div class="font-group" role="group" aria-label="التحكم في حجم الخط لضعاف البصر">
+          <button type="button" id="btn-font-inc" class="tool-btn" aria-label="تكبير حجم الخط">أ+</button>
+          <button type="button" id="btn-font-dec" class="tool-btn" aria-label="تصغير حجم الخط">أ-</button>
+        </div>
+
+        <button
+          type="button"
+          id="btn-shortcuts"
+          class="tool-btn"
+          aria-haspopup="dialog"
+          title="دليل اختصارات لوحة المفاتيح والأوامر الصوتية (اختصار H)"
+        >
+          <span>الاختصارات</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- شريط حالة الأوامر الصوتية عند التفعيل -->
+  <div id="voice-status-bar" class="voice-status-bar" role="status" hidden>
+    <div class="voice-status-inner">
+      <span class="voice-status-indicator">
+        <span class="mic-dot" aria-hidden="true"></span>
+        <span id="voice-status-text">الأوامر الصوتية جاهزة</span>
+      </span>
+      <button type="button" id="btn-stop-voice-cmd" class="tool-btn">إيقاف الميكروفون</button>
+    </div>
+  </div>
+
+  <!-- المحتوى الرئيسي -->
+  <main id="main-content" class="page-shell">
+    <!-- شريط استئناف الاستماع التلقائي -->
+    <section id="resume-banner" class="resume-banner" aria-label="استئناف الاستماع" hidden>
+      <div class="resume-info">
+        <span class="resume-label">متابعة من حيث توقفت</span>
+        <span id="resume-detail" class="resume-detail"></span>
+      </div>
+      <div class="resume-actions">
+        <button type="button" id="btn-resume-now" class="btn-secondary btn-accent">استئناف الآن</button>
+        <button type="button" id="btn-dismiss-resume" class="btn-secondary">إغلاق</button>
+      </div>
+    </section>
+
+    <div class="studio-grid">
+      <!-- العمود الأساسي: مسرح الاستماع والنص المقروء -->
+      <section id="player-section" aria-labelledby="current-person">
+        <audio id="audio-engine" preload="metadata"></audio>
+
+        <article id="player-card" class="player-card">
+          <div class="now-playing-header">
+            <div class="cover-frame">
+              <img
+                src="assets/cover.jpg"
+                alt="غلاف الكتاب الصوتي بصيرة تتحدى الظلام"
+                width="132"
+                height="132"
+              >
+            </div>
+
+            <div class="chapter-meta-block">
+              <div class="chapter-kicker">
+                <span id="current-chapter-label">المقدمة</span>
+                <span class="kicker-sep" aria-hidden="true">•</span>
+                <span id="current-chapter-field">مدخل الرحلة</span>
+                <span class="kicker-sep" aria-hidden="true">•</span>
+                <span id="current-chapter-era">مقدمة ترحيبية</span>
+              </div>
+              <h2 id="current-person" class="current-person">مقدمة الكتاب الصوتي</h2>
+              <p id="current-chapter-title" class="current-chapter-title">حين يرى القلب ما لا تراه العين</p>
+              <p id="current-summary" class="current-summary"></p>
+            </div>
+          </div>
+
+          <!-- مؤشر الموجة الصوتية الهادئ -->
+          <div class="wave-indicator" aria-hidden="true">
+            <span class="wave-bar"></span><span class="wave-bar"></span><span class="wave-bar"></span>
+            <span class="wave-bar"></span><span class="wave-bar"></span><span class="wave-bar"></span>
+            <span class="wave-bar"></span><span class="wave-bar"></span><span class="wave-bar"></span>
+            <span class="wave-bar"></span><span class="wave-bar"></span><span class="wave-bar"></span>
+            <span class="wave-bar"></span><span class="wave-bar"></span><span class="wave-bar"></span>
+            <span class="wave-bar"></span>
+          </div>
+
+          <!-- شريط التقدم الصوتي -->
+          <div class="progress-section">
+            <label for="seek-slider" class="sr-only">شريط التقدم الزمني للفصل الحالي</label>
+            <input
+              type="range"
+              id="seek-slider"
+              class="seek-slider"
+              min="0"
+              max="100"
+              value="0"
+              step="1"
+              aria-label="موضع الاستماع في الفصل الحالي"
+            >
+            <div class="time-row">
+              <span id="time-current" aria-label="الوقت المنقضي">00:00</span>
+              <span id="time-duration" aria-label="إجمالي مدة الفصل">00:00</span>
+            </div>
+          </div>
+
+          <!-- أزرار التحكم الأساسية -->
+          <div class="transport-controls" role="group" aria-label="أزرار تشغيل الكتاب الصوتي">
+            <button type="button" id="btn-prev" class="ctrl-btn" aria-label="الفصل السابق (اختصار P)">
+              <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M5 5h2v14H5zm3.5 7 10.5 7V5z"/></svg>
+              <span>السابق</span>
+            </button>
+
+            <button type="button" id="btn-rewind" class="ctrl-btn" aria-label="تراجع ١٥ ثانية (اختصار J)">
+              <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg>
+              <span>١٥ ث-</span>
+            </button>
+
+            <button
+              type="button"
+              id="btn-play"
+              class="ctrl-btn ctrl-btn-primary"
+              aria-pressed="false"
+              aria-label="تشغيل الفصل الحالي (مسافة)"
+            >
+              <svg class="icon-play" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+              <svg class="icon-pause" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor" hidden><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>
+              <span class="play-text">تشغيل</span>
+            </button>
+
+            <button type="button" id="btn-forward" class="ctrl-btn" aria-label="تقديم ١٥ ثانية (اختصار L)">
+              <span>١٥ ث+</span>
+              <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+            </button>
+
+            <button type="button" id="btn-next" class="ctrl-btn" aria-label="الفصل التالي (اختصار N)">
+              <span>التالي</span>
+              <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M17 5h2v14h-2zM5 19l10.5-7L5 5z"/></svg>
+            </button>
+          </div>
+
+          <!-- التحكم في السرعة ومؤقت النوم ومستوى الصوت -->
+          <div class="secondary-controls">
+            <div class="control-box">
+              <label for="select-speed">سرعة القراءة</label>
+              <select id="select-speed" class="control-select">
+                <option value="0.75">0.75x (هادئة)</option>
+                <option value="1" selected>1.0x (طبيعية)</option>
+                <option value="1.25">1.25x (سريعة قليلاً)</option>
+                <option value="1.5">1.5x (سريعة)</option>
+                <option value="1.75">1.75x (سريعة جداً)</option>
+                <option value="2">2.0x (مضاعفة)</option>
+              </select>
+            </div>
+
+            <div class="control-box">
+              <label for="select-sleep">مؤقت النوم التلقائي</label>
+              <select id="select-sleep" class="control-select">
+                <option value="off" selected>إيقاف المؤقت</option>
+                <option value="chapter">نهاية الفصل الحالي</option>
+                <option value="15">بعد ١٥ دقيقة</option>
+                <option value="30">بعد ٣٠ دقيقة</option>
+                <option value="45">بعد ٤٥ دقيقة</option>
+              </select>
+            </div>
+
+            <div class="control-box">
+              <label for="volume-slider">مستوى الصوت</label>
+              <input
+                type="range"
+                id="volume-slider"
+                class="volume-slider"
+                min="0"
+                max="1"
+                step="0.05"
+                value="1"
+                aria-label="مستوى صوت السرد"
+                aria-valuetext="100 بالمائة"
+              >
+            </div>
+          </div>
+
+          <!-- إجراءات سريعة للفصل الحالي -->
+          <div class="action-strip">
+            <button type="button" id="btn-bookmark-quick" class="btn-secondary">
+              <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+              <span>حفظ علامة مرجعية الآن</span>
+            </button>
+
+            <a id="link-download-chapter" class="btn-secondary" href="audio/00-intro.mp3" download="00-intro.mp3">
+              <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              <span>تحميل هذا الفصل (MP3)</span>
+            </a>
+          </div>
+        </article>
+
+        <!-- لوحة النص الكامل والعلامات المرجعية -->
+        <section class="companion-panel" aria-label="النص المقروء والعلامات المرجعية">
+          <div class="panel-tabs" role="tablist" aria-label="خيارات المحتوى المرافق">
+            <button
+              type="button"
+              role="tab"
+              id="tab-transcript"
+              class="tab-btn"
+              aria-selected="true"
+              aria-controls="panel-transcript"
+            >
+              النص الكامل للفصل
+            </button>
+            <button
+              type="button"
+              role="tab"
+              id="tab-bookmarks"
+              class="tab-btn"
+              aria-selected="false"
+              aria-controls="panel-bookmarks"
+            >
+              العلامات المرجعية (<span id="bookmark-count">0</span>)
+            </button>
+          </div>
+
+          <div id="panel-transcript" class="tab-panel" role="tabpanel" aria-labelledby="tab-transcript">
+            <blockquote id="chapter-quote" class="chapter-quote"></blockquote>
+            <div id="transcript-body" class="transcript-body"></div>
+          </div>
+
+          <div id="panel-bookmarks" class="tab-panel" role="tabpanel" aria-labelledby="tab-bookmarks" hidden>
+            <form id="bookmark-form" class="bookmark-form">
+              <label for="bookmark-note-input" class="sr-only">ملاحظة اختيارية للعلامة المرجعية</label>
+              <input
+                type="text"
+                id="bookmark-note-input"
+                class="bookmark-input"
+                placeholder="اكتب ملاحظة قصيرة لهذه اللحظة (اختياري)..."
+              >
+              <button type="submit" class="btn-secondary btn-accent">حفظ عند الثانية الحالية</button>
+            </form>
+            <ul id="bookmark-list" class="bookmark-list" aria-label="قائمة العلامات المرجعية المحفوظة"></ul>
+          </div>
+        </section>
+      </section>
+
+      <!-- العمود الجانبي: فهرس الفصول والتحميل الكامل -->
+      <aside id="chapters-nav" class="chapters-sidebar" aria-labelledby="sidebar-heading">
+        <div class="sidebar-header">
+          <h2 id="sidebar-heading" class="sidebar-title">فصول الكتاب (١٢ فصلاً)</h2>
+          <span id="book-progress-text" class="book-progress-text">أتممت 0 من 12 فصلاً</span>
+        </div>
+
+        <div class="book-progress-track" aria-hidden="true">
+          <div id="book-progress-fill" class="book-progress-fill"></div>
+        </div>
+
+        <nav aria-label="قائمة فصول الكتاب الصوتي">
+          <ul id="chapter-list" class="chapter-list"></ul>
+        </nav>
+
+        <div class="downloads-box" aria-label="روابط التحميل والملحقات">
+          <a id="link-download-zip" class="btn-secondary btn-accent" href="audio/baseera-audiobook-mp3.zip" download>
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            <span>تحميل الكتاب الصوتي كاملاً (ZIP — ١٢ ملف MP3)</span>
+          </a>
+
+          <a class="btn-secondary" href="book-text/baseera-book.html" target="_blank" rel="noopener">
+            <span>النسخة النصية الكاملة للكتاب (جاهزة للطباعة PDF)</span>
+          </a>
+
+          <a class="btn-secondary" href="docs/academic-documentation.html" target="_blank" rel="noopener">
+            <span>التوثيق الأكاديمي لمشروع التخرج (ADDIE وWCAG)</span>
+          </a>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <!-- التذييل -->
+  <footer class="site-footer" role="contentinfo">
+    <div class="footer-inner">
+      <p>مشروع تخرج — الفرقة الرابعة تكنولوجيا تعليم ذوي الاحتياجات الخاصة • «بصيرة تتحدى الظلام»</p>
+      <div class="footer-links">
+        <button type="button" id="btn-about">عن المشروع وحقوق الكتاب</button>
+        <a href="book-text/baseera-book.html" target="_blank" rel="noopener">النسخة النصية</a>
+        <a href="docs/academic-documentation.html" target="_blank" rel="noopener">التوثيق الأكاديمي</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- نافذة اختصارات لوحة المفاتيح والأوامر الصوتية -->
+  <div id="modal-shortcuts" class="modal-backdrop" hidden>
+    <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="shortcuts-modal-title">
+      <div class="modal-header">
+        <h2 id="shortcuts-modal-title" class="modal-title">اختصارات لوحة المفاتيح والأوامر الصوتية</h2>
+        <button type="button" class="tool-btn" data-close-modal aria-label="إغلاق النافذة">إغلاق</button>
+      </div>
+
+      <table class="shortcuts-table">
+        <thead>
+          <tr>
+            <th scope="col">المفتاح</th>
+            <th scope="col">الوظيفة</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><kbd>Space</kbd> أو <kbd>K</kbd></td><td>تشغيل أو إيقاف مؤقت</td></tr>
+          <tr><td><kbd>J</kbd> / <kbd>L</kbd></td><td>تراجع ١٥ ثانية / تقديم ١٥ ثانية</td></tr>
+          <tr><td><kbd>N</kbd> / <kbd>P</kbd></td><td>الانتقال إلى الفصل التالي / السابق</td></tr>
+          <tr><td><kbd>]</kbd> / <kbd>[</kbd></td><td>تسريع / إبطاء القراءة</td></tr>
+          <tr><td><kbd>B</kbd></td><td>حفظ علامة مرجعية عند اللحظة الحالية</td></tr>
+          <tr><td><kbd>V</kbd></td><td>تفعيل أو إيقاف المرشد الصوتي المدمج</td></tr>
+          <tr><td><kbd>M</kbd></td><td>تفعيل أو إيقاف الأوامر الصوتية بالعربية</td></tr>
+          <tr><td><kbd>T</kbd></td><td>تبديل المظهر البصري (داكن / تباين عالٍ / نهاري)</td></tr>
+          <tr><td><kbd>H</kbd> أو <kbd>?</kbd></td><td>عرض دليل الاختصارات هذا</td></tr>
+        </tbody>
+      </table>
+
+      <p>
+        <strong>الأوامر الصوتية المدعومة عند تفعيل الميكروفون:</strong>
+        قل بالعربية: «شغّل»، «توقف»، «التالي»، «السابق»، «قدّم»، «ارجع»، «أسرع»، «أبطأ»، «علامة»، «المقدمة»، «الخاتمة»، أو اسم أي شخصية (مثل: «طه حسين»، «لويس برايل»، «هيلين كيلر»، «عمار الشريعي»).
+      </p>
+    </div>
+  </div>
+
+  <!-- نافذة عن المشروع وحقوق الكتاب -->
+  <div id="modal-about" class="modal-backdrop" hidden>
+    <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="about-modal-title">
+      <div class="modal-header">
+        <h2 id="about-modal-title" class="modal-title">عن المشروع وحقوق الكتاب</h2>
+        <button type="button" class="tool-btn" data-close-modal aria-label="إغلاق النافذة">إغلاق</button>
+      </div>
+      <ul id="credits-list" class="credits-list"></ul>
+      <p>
+        <strong>ملاحظة للتخصيص:</strong> يمكنك تعديل اسم الطالب والمشرف والجامعة بسهولة عبر فتح الملف
+        <code>js/book-config.js</code>، كما يمكنك استبدال أي فصل صوتي بتسجيلك البشري بوضع ملف <code>MP3</code> بنفس الاسم داخل مجلد <code>audio/</code>.
+      </p>
+    </div>
+  </div>
+
+  <script src="js/book-config.js"></script>
+  <script src="js/chapters-data.js"></script>
+  <script src="js/audio-earcons.js"></script>
+  <script src="js/accessibility.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

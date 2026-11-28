@@ -1,0 +1,19 @@
+{
+  "name": "بصيرة تتحدى الظلام — كتاب صوتي للمكفوفين",
+  "short_name": "بصيرة تتحدى الظلام",
+  "description": "كتاب صوتي تفاعلي ميسّر للمكفوفين وضعاف البصر يجمع عشر قصص ملهمة لأشخاص فقدوا بصرهم وحققوا إنجازات خالدة.",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#121417",
+  "theme_color": "#121417",
+  "icons": [
+    {
+      "src": "assets/cover.jpg",
+      "sizes": "512x512",
+      "type": "image/jpeg",
+      "purpose": "any maskable"
+    }
+  ]
+}
