@@ -136,13 +136,17 @@ async def build_chapter_mp3(
 ):
     """Synthesize chapter paragraph-by-paragraph for natural pacing and 100% reliability."""
     if chapter["number"] == 0:
-        header_line = f"بَصيرَةٌ تَتَحَدّى الظَّلام. {chapter['label']}: {chapter['title']}."
+        header_line = f"بَصِيرَةٌ تَتَحَدَّى الظَّلَامَ. {chapter['label']}: {chapter['title']}."
     elif chapter["number"] == 11:
         header_line = f"{chapter['label']}: {chapter['title']}."
     else:
         header_line = f"{chapter['label']}: {chapter['person']}. {chapter['title']}."
 
-    full_text = "\n\n".join([header_line] + list(chapter["paragraphs"]))
+    parts = [header_line]
+    if chapter.get("quote"):
+        parts.append(chapter["quote"])
+    parts.extend(chapter["paragraphs"])
+    full_text = "\n\n".join(parts)
 
     with tempfile.TemporaryDirectory() as tmp:
         tmp_path = Path(tmp)
