@@ -37,7 +37,7 @@ def main():
         f"console.log(JSON.stringify(window.BOOK_CHAPTERS));"
     )
     chapters = json.loads(subprocess.check_output(["node", "-e", node_code], text=True))
-    check(len(chapters) == 12, f"Expected 12 chapters, found {len(chapters)}")
+    check(len(chapters) == 11, f"Expected 11 chapters, found {len(chapters)}")
 
     total_sec = 0
     for ch in chapters:
@@ -61,7 +61,7 @@ def main():
     if zip_path.exists():
         with zipfile.ZipFile(zip_path) as zf:
             names = [n for n in zf.namelist() if n.endswith(".mp3")]
-            check(len(names) == 12, f"ZIP bundle contains {len(names)}/12 MP3 files ({zip_path.stat().st_size / (1024*1024):.2f} MB)")
+            check(len(names) == 11, f"ZIP bundle contains {len(names)}/11 MP3 files ({zip_path.stat().st_size / (1024*1024):.2f} MB)")
     else:
         check(False, "Missing audio/baseera-audiobook-mp3.zip")
 

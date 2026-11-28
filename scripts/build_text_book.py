@@ -53,15 +53,16 @@ def build_markdown(config: dict, chapters: list[dict]) -> str:
         "",
     ]
 
+    last_story_num = len(chapters) - 2
     for ch in chapters:
         dur = format_duration(ch["durationSeconds"])
-        heading = f"{ch['label']}: {ch['person']} — {ch['title']}" if 1 <= ch["number"] <= 10 else f"{ch['label']}: {ch['title']}"
+        heading = f"{ch['label']}: {ch['person']} — {ch['title']}" if 1 <= ch["number"] <= last_story_num else f"{ch['label']}: {ch['title']}"
         lines.append(f"- **{heading}** ({ch['field']} — المدة الصوتية: `{dur}`)")
 
     lines.append("\n---\n")
 
     for ch in chapters:
-        if 1 <= ch["number"] <= 10:
+        if 1 <= ch["number"] <= last_story_num:
             lines.append(f"## {ch['label']}: {ch['person']}")
             lines.append(f"### {ch['title']}")
             lines.append(f"**المجال:** {ch['field']} | **الحقبة:** {ch['era']} | **البلد:** {ch['country']}")
@@ -83,21 +84,22 @@ def build_html(config: dict, chapters: list[dict]) -> str:
     esc = html.escape
     toc_items = []
     chapter_sections = []
+    last_story_num = len(chapters) - 2
 
     for ch in chapters:
         dur = format_duration(ch["durationSeconds"])
-        display_name = f"{ch['label']}: {ch['person']} — {ch['title']}" if 1 <= ch["number"] <= 10 else f"{ch['label']}: {ch['title']}"
+        display_name = f"{ch['label']}: {ch['person']} — {ch['title']}" if 1 <= ch["number"] <= last_story_num else f"{ch['label']}: {ch['title']}"
         toc_items.append(
             f'<li><a href="#{esc(ch["id"])}"><span>{esc(display_name)}</span><span class="toc-meta">{esc(ch["field"])} • {dur}</span></a></li>'
         )
 
         meta_line = (
             f'<p class="meta">{esc(ch["field"])} • {esc(ch["era"])} • {esc(ch["country"])}</p>'
-            if 1 <= ch["number"] <= 10
+            if 1 <= ch["number"] <= last_story_num
             else f'<p class="meta">{esc(ch["field"])}</p>'
         )
         paras_html = "\n".join(f"<p>{esc(p)}</p>" for p in ch["paragraphs"])
-        h2_text = f"{ch['label']}: {ch['person']}" if 1 <= ch["number"] <= 10 else ch["label"]
+        h2_text = f"{ch['label']}: {ch['person']}" if 1 <= ch["number"] <= last_story_num else ch["label"]
 
         chapter_sections.append(
             f"""

@@ -137,7 +137,7 @@ async def build_chapter_mp3(
     """Synthesize chapter paragraph-by-paragraph for natural pacing and 100% reliability."""
     if chapter["number"] == 0:
         header_line = f"بَصِيرَةٌ تَتَحَدَّى الظَّلَامَ. {chapter['label']}: {chapter['title']}."
-    elif chapter["number"] == 11:
+    elif chapter["number"] == total_tracks - 1:
         header_line = f"{chapter['label']}: {chapter['title']}."
     else:
         header_line = f"{chapter['label']}: {chapter['person']}. {chapter['title']}."
@@ -192,7 +192,7 @@ async def build_chapter_mp3(
         track_num = chapter["number"] + 1
         track_title = (
             f"{chapter['label']} - {chapter['person']}: {chapter['title']}"
-            if 1 <= chapter["number"] <= 10
+            if 1 <= chapter["number"] < total_tracks - 1
             else f"{chapter['label']} - {chapter['title']}"
         )
 

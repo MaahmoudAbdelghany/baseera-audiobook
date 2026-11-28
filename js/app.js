@@ -191,17 +191,19 @@
         `${ch.label}: ${ch.person}، ${ch.title}، المدة: ${formatArabicDuration(ch.durationSeconds)}${statusText ? `، ${statusText}` : ""}`
       );
 
+      const isIntro = idx === 0;
+      const isEpilogue = idx === chapters.length - 1;
       const numBadge = document.createElement("span");
       numBadge.className = "chapter-num";
       numBadge.setAttribute("aria-hidden", "true");
-      numBadge.textContent = isCompleted ? "✓" : ch.number === 0 ? "م" : ch.number === 11 ? "خ" : String(ch.number);
+      numBadge.textContent = isCompleted ? "✓" : isIntro ? "م" : isEpilogue ? "خ" : String(ch.number);
 
       const info = document.createElement("span");
       info.className = "chapter-info";
 
       const personLine = document.createElement("span");
       personLine.className = "chapter-person-line";
-      personLine.textContent = ch.number === 0 || ch.number === 11 ? ch.label : ch.person;
+      personLine.textContent = isIntro || isEpilogue ? ch.label : ch.person;
 
       const subLine = document.createElement("span");
       subLine.className = "chapter-sub-line";
